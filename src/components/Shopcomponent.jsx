@@ -14,20 +14,19 @@ export default function Shop() {
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-8">
           Shop Tracksuits
         </h2>
-        {/* 2-column grid – looks good on mobile + desktop */}
+
         {filteredProducts.length === 0 ? (
           <p className="text-center text-gray-500 py-12 text-lg">
             No tracksuits found in this price range.
           </p>
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+          /* UPDATED GRID CLASSES */
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
             {filteredProducts.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}
           </div>
         )}
-
-       
       </div>
     </div>
   );

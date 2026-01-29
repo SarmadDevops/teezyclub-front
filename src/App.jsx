@@ -8,12 +8,16 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import PrivateRoute from "./components/PrivateRoute";
+// 1. CartProvider ko import karein
+import { CartProvider } from "./context/CartContext";
+import Detailinfo from "./pages/Detailinfo";
+import Order from "./pages/Order";
 
 function AppWrapper() {
   const location = useLocation();
   
-  // Navbar show karo agar page /login nahi hai
-  const showNavbar = location.pathname !== "/";
+  // Navbar show karo agar page login (/) nahi hai
+  const showNavbar = location.pathname !== "/" && location.pathname !== "/information" && location.pathname !== "/order-slip";
 
   return (
     <>
@@ -33,6 +37,8 @@ function AppWrapper() {
         <Route path="/size-guide" element={<SizeGuide />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+         <Route path="/information" element={<Detailinfo/>} />
+          <Route path="/order-slip" element={<Order/>} />
       </Routes>
     </>
   );
@@ -40,8 +46,11 @@ function AppWrapper() {
 
 function App() {
   return (
+    // 2. BrowserRouter ke andar CartProvider se wrap karein
     <BrowserRouter>
-      <AppWrapper />
+      <CartProvider>
+        <AppWrapper />
+      </CartProvider>
     </BrowserRouter>
   );
 }
