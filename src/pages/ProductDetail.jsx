@@ -4,7 +4,7 @@ import { products } from "../data/product";
 import { useState, useEffect } from "react";
 import { useCart } from "../context/CartContext";
 import ReviewModal from "../components/ReviewModal"; 
-
+import Footer from "../components/Footer";
 export default function ProductDetail() {
   const { id } = useParams();
   const product = products.find((p) => p.id === Number(id));
@@ -21,7 +21,9 @@ export default function ProductDetail() {
   if (!product) return null;
 
   return (
-    <div className="bg-white min-h-screen text-[#000] font-sans antialiased">
+<div>
+
+      <div className="bg-white min-h-screen text-[#000] font-sans antialiased">
       
       {/* Full Width Container - Margin removed for edges */}
       <div className="w-full px-6 lg:px-16 py-10">
@@ -128,5 +130,8 @@ export default function ProductDetail() {
         product={product} 
       />
     </div>
+    <Footer/>
+</div>
+    
   );
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-
+import Footer from '../components/Footer';
 export default function OrderSuccess() {
   const location = useLocation();
   const orderId = location.state?.orderId || "74291"; // Default agar state na mile
@@ -63,6 +63,10 @@ export default function OrderSuccess() {
           <p className="text-[11px] text-gray-400 uppercase tracking-[2px] font-bold">Your Brand Name</p>
         </div>
       </div>
+
+
+      <Footer/>
     </div>
+
   );
 }

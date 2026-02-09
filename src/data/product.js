@@ -19,7 +19,7 @@ export const products = [
     price: 3499,
     oldPrice: 4499,
     sale: true,
-    image: "/teezy1.webp",        // Different image for blue variant
+    image: "/hero1.png",        // Different image for blue variant
     rating: 4.9,
     ratingCount: 18,
     description: "Experience everyday comfort and effortless style with the Teezzy Club Blue Track Suit. Made from a premium blend of polyester and fleece, this track suit feels soft on the inside while staying durable and smooth on the outside. The breathable polyester fabric lining retains shape and color, while the fleece lining provides warmth and versatility throughout the day. Ideal for workouts, travel, or casual daily wear.",
@@ -33,7 +33,7 @@ export const products = [
     price: 3499,
     oldPrice: 4499,
     sale: true,
-    image: "/teezy1.webp",        // Different image for grey variant
+    image: "/shop3.png",        // Different image for grey variant
     rating: 4.7,
     ratingCount: 9,
     description: "Experience everyday comfort and effortless style with the Teezzy Club Grey Track Suit. Made from a premium blend of polyester and fleece, this track suit feels soft on the inside while staying durable and smooth on the outside. The breathable polyester fabric lining retains shape and color, while the fleece lining provides warmth and versatility throughout the day. Ideal for workouts, travel, or casual daily wear.",
@@ -47,7 +47,7 @@ export const products = [
     price: 3499,
     oldPrice: 4499,
     sale: true,
-    image: "/teezy1.webp",      // Different image for maroon variant
+    image: "/shop1.png",      // Different image for maroon variant
     rating: 4.6,
     ratingCount: 7,
     description: "Experience everyday comfort and effortless style with the Teezzy Club Maroon Track Suit. Made from a premium blend of polyester and fleece, this track suit feels soft on the inside while staying durable and smooth on the outside. The breathable polyester fabric lining retains shape and color, while the fleece lining provides warmth and versatility throughout the day. Ideal for workouts, travel, or casual daily wear.",

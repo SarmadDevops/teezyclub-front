@@ -37,7 +37,7 @@ const AboutUs = () => {
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-6xl mx-auto items-center mb-24">
         <div className="relative overflow-hidden rounded-3xl group">
           <img 
-            src="/images.png" 
+            src="/look.png" 
             alt="Premium Tracksuit" 
             className="w-full h-[500px] object-cover transition duration-700 group-hover:scale-110"
           />

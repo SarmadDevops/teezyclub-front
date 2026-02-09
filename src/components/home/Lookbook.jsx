@@ -10,7 +10,7 @@ export default function Lookbook() {
           <div className="col-span-7 mt-6 md:mt-12">
             <div className="rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl group">
               <img
-                src="https://images.unsplash.com/photo-1768215951564-7a24614516da?q=80&w=428&auto=format&fit=crop"
+                src="/teezy1.webp"
                 className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
                 alt="Tracksuit front"
               />
@@ -20,7 +20,7 @@ export default function Lookbook() {
           <div className="col-span-5 flex flex-col gap-3 md:gap-4">
             <div className="rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl h-40 md:h-64 group">
               <img
-                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1000"
+                src="/lookbook.png"
                 className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
                 alt="Tracksuit detail"
               />
