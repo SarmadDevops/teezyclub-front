@@ -65,7 +65,7 @@ export default function OrderSuccess() {
       </div>
 
 
-      <Footer/>
+    
     </div>
 
   );
