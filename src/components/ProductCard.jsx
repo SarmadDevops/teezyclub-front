@@ -10,17 +10,13 @@ export default function ProductCard({ product }) {
           src={product.image}
           alt={product.name}
           className="max-w-full max-h-full object-contain"
-          onError={(e) => {
-            e.target.src = "https://via.placeholder.com/400x500?text=Product";
-          }}
+          onError={(e) => { e.target.src = "https://via.placeholder.com/400x500?text=Product"; }}
         />
       </div>
 
       {/* Details */}
       <div className="p-3 flex flex-col flex-1">
-        <h3 className="font-medium text-base text-gray-900 line-clamp-2 min-h-[2.4rem]">
-          {product.name}
-        </h3>
+        <h3 className="font-medium text-base text-gray-900 line-clamp-2 min-h-[2.4rem]">{product.name}</h3>
 
         {product.rating && (
           <div className="flex items-center mt-1">
@@ -37,18 +33,12 @@ export default function ProductCard({ product }) {
         )}
 
         <div className="mt-2 flex items-baseline gap-2">
-          {product.oldPrice && (
-            <span className="text-gray-400 line-through text-sm">
-              Rs. {product.oldPrice.toLocaleString()}
-            </span>
-          )}
-          <span className="text-lg font-bold text-gray-900">
-            Rs. {product.price.toLocaleString()}
-          </span>
+          {product.oldPrice && <span className="text-gray-400 line-through text-sm">Rs. {product.oldPrice.toLocaleString()}</span>}
+          <span className="text-lg font-bold text-gray-900">Rs. {product.price.toLocaleString()}</span>
         </div>
 
-        {/* Sahi dynamic Link */}
-        <Link to={`/product/${product.id}`} className="mt-4">
+        {/* Dynamic Link using _id */}
+        <Link to={`/product/${product._id}`} className="mt-4">
           <button className="bg-purple-800 text-white py-2 rounded-lg font-medium text-sm transition-colors hover:bg-purple-900 w-full">
             Order Now
           </button>

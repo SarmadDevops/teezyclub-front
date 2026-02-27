@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 export default function Hero() {
-  const mainImg = "/hero1.png"; 
+  const mainImg = "/shop1.png"; 
 
   return (
     // CAMBIO: max-h-[900px] para que en pantallas gigantes no se haga infinito verticalmente
