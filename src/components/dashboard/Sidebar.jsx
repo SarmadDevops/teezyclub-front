@@ -15,25 +15,27 @@ export default function Sidebar({ activeTab, setActiveTab }) {
   const NavContent = () => (
     <>
       {/* 1. Brand Section */}
-      <div className="p-8 pb-10">
-        <div className="flex flex-col items-center justify-center">
-          <div className="w-16 h-16 mb-4 flex items-center justify-center">
-            <img 
-              src="/teezyclublogo.webp" 
-              alt="Logo" 
-              className="w-full h-full object-contain brightness-0 invert opacity-90"
+      <div className="p-6 pb-8 border-b border-white/5">
+        <div className="flex flex-col items-center">
+          <div className="w-14 h-14 mb-4 rounded-xl overflow-hidden bg-gradient-to-br from-indigo-500/20 to-purple-500/10 p-1">
+            <img
+              src="/teezyclublogo.webp"
+              alt="Teezy Club Logo"
+              className="w-full h-full object-contain brightness-0 invert"
             />
           </div>
-          <div className="text-center">
-            <h2 className="text-sm font-black tracking-[0.3em] text-white uppercase italic">TEEZY CLUB</h2>
-            <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-slate-500 mt-2">Management Portal</p>
-          </div>
+          <h2 className="text-base font-black tracking-[0.35em] text-white uppercase">
+            TEEZY CLUB
+          </h2>
+          <p className="text-[9px] font-medium text-slate-500 mt-1 tracking-wider">
+            ADMIN PORTAL
+          </p>
         </div>
       </div>
 
       {/* 2. Navigation Menu */}
       <nav className="flex-1 px-4 space-y-1">
-        <p className="text-[9px] font-bold text-slate-600 uppercase tracking-[0.2em] mb-4 ml-4">Main Menu</p>
+
         {menuItems.map((item) => {
           const isActive = activeTab === item.id;
           return (

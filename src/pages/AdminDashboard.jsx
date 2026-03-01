@@ -9,7 +9,7 @@ import PostArticleSection from "../components/dashboard/PostArticleSection";
 
 export default function Dashboard() {
 
-  
+  const [products, setProducts] = useState([]);
   const [activeTab, setActiveTab] = useState("inventory");
 
   const titles = {
@@ -81,7 +81,7 @@ export default function Dashboard() {
               <div className="bg-white rounded-xl border border-slate-200/60 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.04)] min-h-[80vh]">
                  {activeTab === "inventory" && <InventorySection />}
                  {activeTab === "orders" && <OrdersSection />}
-                 {activeTab === "post" && <PostArticleSection />}
+                 {activeTab === "post" && <PostArticleSection  setProducts={setProducts}/>}
               </div>
             </motion.div>
           </AnimatePresence>

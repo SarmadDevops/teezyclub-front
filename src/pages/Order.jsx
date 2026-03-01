@@ -91,7 +91,7 @@ export default function OrderSuccess() {
               <div className="flex justify-between items-center pt-4">
                 <span className="text-sm font-black text-gray-900 uppercase italic">Grand Total</span>
                 <span className="text-2xl font-black text-gray-900 italic tracking-tighter">
-                  Rs {total.toLocaleString()}
+                   {total.toLocaleString()}
                 </span>
               </div>
           </div>
