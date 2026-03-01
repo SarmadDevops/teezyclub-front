@@ -6,16 +6,24 @@ export default function Shopcomponent() {
   const [products, setProducts] = useState([]);
   const [maxPrice, setMaxPrice] = useState(6000);
 
+  const fetchProducts = async () => {
+    try {
+      const { data } = await axios.get("http://localhost:5000/api/products");
+      // ✅ Fix image URLs for all products
+      const fixedProducts = data.map(p => ({
+        ...p,
+        image: p.image || p.imageUrl
+      }));
+      setProducts(fixedProducts);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const { data } = await axios.get("http://localhost:5000/api/products");
-        setProducts(data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
     fetchProducts();
+    const interval = setInterval(fetchProducts, 5000); // optional polling
+    return () => clearInterval(interval);
   }, []);
 
   const filteredProducts = products.filter(p => p.price <= maxPrice);
@@ -28,9 +36,11 @@ export default function Shopcomponent() {
         {filteredProducts.length === 0 ? (
           <p className="text-center text-gray-500 py-12 text-lg">No tracksuits found in this price range.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-            {filteredProducts.map(item => <ProductCard key={item._id} product={item} />)}
-          </div>
+         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
+  {filteredProducts.map((product) => (
+    <ProductCard key={product._id} product={product} />
+  ))}
+</div>
         )}
       </div>
     </div>

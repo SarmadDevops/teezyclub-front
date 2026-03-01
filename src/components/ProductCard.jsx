@@ -2,44 +2,64 @@ import { FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 export default function ProductCard({ product }) {
+  const imageSrc = product.image || product.imageUrl || "https://via.placeholder.com/400x500";
+
   return (
-    <div className="bg-white rounded-lg overflow-hidden border border-gray-200 flex flex-col">
-      {/* Image */}
-      <div className="aspect-[4/5] bg-gray-50 flex items-center justify-center p-2">
+    <div className="group bg-white rounded-xl border border-gray-100 flex flex-col hover:shadow-lg transition-all duration-300 overflow-hidden h-full">
+      
+      {/* Image Section - Aspect ratio responsive rakha hai */}
+      <div className="relative aspect-square bg-gray-50 flex items-center justify-center p-2 sm:p-4 overflow-hidden">
         <img
-          src={product.image}
-          alt={product.name}
-          className="max-w-full max-h-full object-contain"
-          onError={(e) => { e.target.src = "https://via.placeholder.com/400x500?text=Product"; }}
+          src={imageSrc.startsWith("http") ? imageSrc : `http://localhost:5000${imageSrc}`}
+          alt={product.name || product.title}
+          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
         />
+        
+       
       </div>
 
-      {/* Details */}
-      <div className="p-3 flex flex-col flex-1">
-        <h3 className="font-medium text-base text-gray-900 line-clamp-2 min-h-[2.4rem]">{product.name}</h3>
+      {/* Details Section */}
+      <div className="p-2 sm:p-4 flex flex-col flex-1">
+        {/* Title - Mobile par chota aur desktop par normal */}
+        <h3 className="font-semibold text-gray-800 text-xs sm:text-sm md:text-base line-clamp-1">
+          {product.name || product.title}
+        </h3>
 
-        {product.rating && (
-          <div className="flex items-center mt-1">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <FaStar
-                key={i}
-                className={`h-3.5 w-3.5 ${i < product.rating ? "text-amber-500" : "text-gray-300"}`}
-              />
-            ))}
-            {product.ratingCount && (
-              <span className="text-gray-500 text-xs ml-1.5">({product.ratingCount})</span>
-            )}
-          </div>
-        )}
-
-        <div className="mt-2 flex items-baseline gap-2">
-          {product.oldPrice && <span className="text-gray-400 line-through text-sm">Rs. {product.oldPrice.toLocaleString()}</span>}
-          <span className="text-lg font-bold text-gray-900">Rs. {product.price.toLocaleString()}</span>
+        {/* Rating & Color - Mobile par hide ya compact kar saktay hain */}
+        <div className="flex items-center justify-between mt-1 sm:mt-2">
+          {product.rating && (
+            <div className="flex items-center gap-0.5 sm:gap-1">
+              <FaStar className="text-amber-400 text-[10px] sm:text-xs" />
+              <span className="text-[10px] sm:text-xs font-bold text-gray-600">{product.rating}</span>
+            </div>
+          )}
+          
+          {product.color && (
+            <div className="hidden xs:flex items-center gap-1">
+               <span 
+                className="w-2.5 h-2.5 sm:w-3 h-3 rounded-full border border-gray-300" 
+                style={{ backgroundColor: product.color }}
+              ></span>
+              <span className="text-[9px] sm:text-[10px] text-gray-500 uppercase truncate max-w-[40px]">{product.color}</span>
+            </div>
+          )}
         </div>
 
-        {/* Dynamic Link using _id */}
-        <Link to={`/product/${product._id}`} className="mt-4">
-          <button className="bg-purple-800 text-white py-2 rounded-lg font-medium text-sm transition-colors hover:bg-purple-900 w-full">
+        {/* Price Section - Responsive spacing */}
+        <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-1 sm:gap-2">
+          <span className="text-sm sm:text-lg font-bold text-purple-900">
+            Rs.{product.price.toLocaleString()}
+          </span>
+          {product.oldPrice && (
+            <span className="text-[10px] sm:text-xs text-gray-400 line-through">
+              Rs.{product.oldPrice.toLocaleString()}
+            </span>
+          )}
+        </div>
+
+        {/* Action Button - Touch friendly for mobile */}
+        <Link to={`/product/${product._id}`} className="mt-auto pt-3">
+          <button className="w-full bg-gray-900 text-white py-1.5 sm:py-2 rounded-lg text-[10px] sm:text-sm font-medium hover:bg-purple-800 transition-colors active:scale-95">
             Order Now
           </button>
         </Link>

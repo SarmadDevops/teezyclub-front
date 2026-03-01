@@ -1,261 +1,148 @@
-// import React from 'react';
-// import { Link, useLocation } from 'react-router-dom';
-// import { Check, Truck, Package, ArrowRight, Printer } from 'lucide-react';
-
-// export default function OrderSuccess() {
-//   const location = useLocation();
-//   const orderData = location.state?.orderData;
-
-//   if (!orderData) {
-//     return (
-//       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center">
-//         <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-4">
-//           <Package className="text-gray-300" size={32} />
-//         </div>
-//         <h2 className="text-2xl font-bold text-gray-900">No order found</h2>
-//         <Link to="/shop" className="mt-4 text-blue-600 font-semibold hover:underline">Return to Store</Link>
-//       </div>
-//     );
-//   }
-
-//   const { id, total, items, customerEmail, address } = orderData;
-
-//   return (
-//     <div className="min-h-screen bg-[#F9FAFB] py-12 px-4 sm:px-6 lg:px-8 font-sans antialiased">
-//       <div className="max-w-3xl mx-auto">
-        
-//         {/* Top Celebration Section */}
-//         <div className="text-center mb-12">
-//           <div className="relative inline-block">
-//             {/* Pulse Animation */}
-//             <div className="absolute inset-0 rounded-full bg-green-100 animate-ping opacity-75"></div>
-//             <div className="relative w-20 h-20 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-200">
-//               <Check className="text-white w-10 h-10" strokeWidth={3} />
-//             </div>
-//           </div>
-//           <h1 className="mt-8 text-4xl font-black text-gray-900 tracking-tight">Success!</h1>
-//           <p className="mt-3 text-lg text-gray-500">Your order is on its way to your wardrobe.</p>
-//         </div>
-
-//         {/* Main Glass Card */}
-//         <div className="bg-white rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden">
-          
-//           {/* Order Meta Header */}
-//           <div className="bg-gray-50/50 px-8 py-6 border-b border-gray-100 flex flex-wrap justify-between items-center gap-4">
-//             <div>
-//               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[2px]">Order Reference</span>
-//               <p className="text-lg font-mono font-bold text-gray-900">#{id.toUpperCase()}</p>
-//             </div>
-//             <div className="flex gap-3">
-//                <button onClick={() => window.print()} className="p-3 bg-white border border-gray-200 rounded-2xl hover:bg-gray-50 transition-colors shadow-sm">
-//                   <Printer size={18} className="text-gray-600" />
-//                </button>
-//                <div className="px-4 py-2 bg-blue-50 text-blue-700 rounded-2xl text-xs font-bold flex items-center border border-blue-100">
-//                  <Truck size={14} className="mr-2" /> Out for Delivery soon
-//                </div>
-//             </div>
-//           </div>
-
-//           <div className="p-8">
-//             {/* Items List */}
-//             <div className="space-y-6">
-//               {items?.map((item) => (
-//                 <div key={item.cartId} className="flex items-center gap-6 group">
-//                   <div className="relative w-24 h-28 bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 transition-transform group-hover:scale-105 duration-300">
-//                     <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-//                   </div>
-//                   <div className="flex-1">
-//                     <h3 className="text-[16px] font-bold text-gray-900">{item.name}</h3>
-//                     <div className="mt-2 flex flex-wrap gap-2">
-//                       <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full uppercase">Size {item.selectedSize}</span>
-//                       <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full uppercase">{item.color}</span>
-//                       <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full uppercase">Qty {item.quantity}</span>
-//                     </div>
-//                   </div>
-//                   <p className="text-lg font-bold text-gray-900">Rs {item.price.toLocaleString()}</p>
-//                 </div>
-//               ))}
-//             </div>
-
-//             {/* Summary Bento Blocks */}
-//             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
-//               <div className="bg-gray-50 p-6 rounded-[24px] border border-gray-100">
-//                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Shipping To</p>
-//                 <p className="text-sm font-medium text-gray-700 leading-relaxed">{address}</p>
-//               </div>
-//               <div className="bg-gray-900 p-6 rounded-[24px] text-white flex flex-col justify-center">
-//                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Total Amount (COD)</p>
-//                 <p className="text-3xl font-black">{total}</p>
-//               </div>
-//             </div>
-//           </div>
-
-//           {/* Footer Notice */}
-//           <div className="px-8 py-5 bg-[#005bd3] text-white text-center overflow-hidden relative">
-//              <p className="text-xs font-bold tracking-wide animate-pulse">
-//                 Verification call/SMS will be sent to confirm your order.
-//              </p>
-//           </div>
-//         </div>
-
-//         {/* Action Buttons */}
-//         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
-//           <Link to="/shop" className="group flex items-center gap-2 px-8 py-4 bg-white border-2 border-gray-900 text-gray-900 font-bold rounded-2xl hover:bg-gray-900 hover:text-white transition-all duration-300 shadow-lg">
-//             Continue Shopping
-//             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-//           </Link>
-//           <p className="text-gray-400 text-sm">Need help? <Link to="/contact" className="text-gray-900 font-bold underline">Support</Link></p>
-//         </div>
-
-//         {/* Brand Label */}
-//         <div className="mt-16 text-center">
-//           <p className="text-[11px] font-black text-gray-300 uppercase tracking-[8px]">TEEZY CLUB</p>
-//         </div>
-
-//       </div>
-//     </div>
-//   );
-// }
-import React from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import Footer from '../components/Footer';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function OrderSuccess() {
   const location = useLocation();
-  const navigate = useNavigate();
   const orderData = location.state?.orderData;
 
-  // Agar directly URL se aaye (no state), shop pe bhejo
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   if (!orderData) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center p-6">
-        <div className="text-center space-y-4">
-          <p className="text-gray-500">No order found.</p>
-          <Link to="/shop" className="text-[#005bd3] underline text-sm">Go to Shop</Link>
-        </div>
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 font-sans">
+        <p className="mb-4 text-gray-400 italic">No order data found.</p>
+        <Link to="/shop" className="text-sm font-bold tracking-[2px] border-b-2 border-black pb-1 uppercase">
+          Back to Shop
+        </Link>
       </div>
     );
   }
 
-  const { id, total, items, customerName, customerEmail, address } = orderData;
+  const { id, total, items, customerEmail, address } = orderData;
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-6 font-sans">
-      <div className="max-w-[580px] w-full text-center space-y-8 animate-in fade-in zoom-in duration-500">
-
-        {/* Animated Checkmark */}
-        <div className="flex justify-center">
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center shadow-md">
-            <svg className="w-10 h-10 text-green-600 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
-            </svg>
+    <div className="min-h-screen bg-[#FAFAFA] py-16 px-4 sm:px-6 font-sans selection:bg-green-100">
+      <div className="max-w-[600px] mx-auto bg-white rounded-[32px] shadow-[0_20px_60px_rgba(0,0,0,0.03)] border border-gray-100 overflow-hidden">
+        
+        {/* Header Section */}
+        <div className="pt-16 pb-8 text-center">
+          <div className="flex justify-center mb-8">
+            <div className="success-checkmark">
+              <div className="check-icon">
+                <span className="icon-line line-tip"></span>
+                <span className="icon-line line-long"></span>
+                <div className="icon-circle"></div>
+              </div>
+            </div>
           </div>
-        </div>
-
-        {/* Header Text */}
-        <div className="space-y-3">
-          <p className="text-[#005bd3] font-semibold text-sm uppercase tracking-widest">Thank you for your purchase!</p>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Your order is confirmed</h1>
-          <p className="text-gray-500 text-[14px] leading-relaxed">
-            A confirmation email has been sent to <span className="font-semibold text-gray-700">{customerEmail}</span>
+          <h1 className="text-4xl font-black text-gray-900 tracking-tight leading-none uppercase italic">
+            Success!
+          </h1>
+          <p className="mt-4 text-gray-500 font-medium tracking-wide">
+            Order <span className="text-black font-bold">#{id?.slice(-8).toUpperCase()}</span> is confirmed
           </p>
         </div>
 
-        {/* Order Summary Card */}
-        <div className="bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden text-left shadow-sm">
-
-          {/* Order ID + Customer */}
-          <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center bg-white">
-            <div>
-              <p className="text-[11px] text-gray-400 uppercase tracking-widest font-bold">Order ID</p>
-              <p className="text-[13px] font-black text-gray-900 mt-0.5 break-all">#{id}</p>
+        {/* Status Tracker - Cleaner version */}
+        <div className="mx-10 mb-8 px-6 py-4 bg-gray-50 rounded-2xl flex justify-between items-center">
+            <div className="flex flex-col">
+              <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400">Current Status</span>
+              <span className="text-xs font-bold text-green-600 flex items-center gap-1.5 mt-1">
+                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Verifying Order
+              </span>
             </div>
-            <div className="text-right">
-              <p className="text-[11px] text-gray-400 uppercase tracking-widest font-bold">Customer</p>
-              <p className="text-[13px] font-semibold text-gray-900 mt-0.5">{customerName}</p>
+            <div className="h-8 w-[1px] bg-gray-200"></div>
+            <div className="text-right flex flex-col">
+              <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400">Payment</span>
+              <span className="text-xs font-bold text-gray-900 uppercase mt-1">Cash on Delivery</span>
             </div>
-          </div>
+        </div>
 
-          {/* Order Items */}
-          <div className="px-6 py-4 space-y-4">
-            <p className="text-[11px] font-black uppercase tracking-widest text-gray-400">Order Items</p>
+        {/* Order Items */}
+        <div className="px-10 pb-6">
+          <h3 className="text-[10px] font-black text-gray-300 uppercase tracking-[3px] mb-6">Order Summary</h3>
+          <div className="space-y-5">
             {items?.map((item) => (
-              <div key={item.cartId} className="flex items-center gap-4">
-                {/* Product Image */}
-                <div className="w-14 h-14 bg-white border border-gray-100 rounded-xl overflow-hidden shrink-0 shadow-sm">
-                  <img src={item.image} alt={item.name} className="w-full h-full object-contain p-1" />
+              <div key={item.cartId} className="flex items-center gap-5">
+                <div className="w-14 h-14 bg-gray-50 rounded-xl overflow-hidden shrink-0 border border-gray-100">
+                  <img src={item.image} alt="" className="w-full h-full object-contain p-1" />
                 </div>
-
-                {/* Details */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-bold text-gray-900 truncate">{item.name}</p>
-                  <div className="flex gap-2 mt-1">
-                    <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-bold uppercase">
-                      Size: {item.selectedSize || "N/A"}
-                    </span>
-                    <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-bold uppercase">
-                      {item.color || "Default"}
-                    </span>
-                    <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full font-bold">
-                      Qty: {item.quantity}
-                    </span>
-                  </div>
+                  <h4 className="text-sm font-bold text-gray-900 truncate uppercase">{item.name}</h4>
+                  <p className="text-[11px] text-gray-500 mt-0.5">
+                    Size: <span className="text-black font-bold">{item.selectedSize}</span> • Qty: <span className="text-black font-bold">{item.quantity}</span>
+                  </p>
                 </div>
-
-                {/* Price */}
-                <p className="text-[13px] font-bold text-gray-900 whitespace-nowrap">
-                  Rs {(item.price * item.quantity).toLocaleString()}
-                </p>
+                <p className="text-sm font-bold text-gray-900 italic">Rs {item.price.toLocaleString()}</p>
               </div>
             ))}
           </div>
 
-          {/* Total + Address */}
-          <div className="px-6 py-4 bg-white border-t border-gray-100 space-y-3">
-            {address && (
-              <div className="flex justify-between text-[13px]">
-                <span className="text-gray-500">Delivery Address</span>
-                <span className="font-semibold text-gray-800 text-right max-w-[60%]">{address}</span>
+          {/* Shipping & Total */}
+          <div className="mt-10 pt-8 border-t border-gray-100 space-y-4">
+              <div className="flex justify-between items-start">
+                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Shipping To</span>
+                <p className="text-xs font-medium text-gray-700 text-right max-w-[60%] leading-relaxed">
+                  {address}
+                </p>
               </div>
-            )}
-            <div className="flex justify-between items-center pt-2 border-t border-gray-100">
-              <span className="text-[15px] font-black text-gray-900">Total</span>
-              <span className="text-[18px] font-black text-[#005bd3]">{total}</span>
-            </div>
-          </div>
-
-          {/* COD Notice */}
-          <div className="px-6 py-4 bg-blue-50 border-t border-blue-100">
-            <p className="text-[12px] text-blue-700 font-semibold text-center">
-              📦 Cash on Delivery — You will receive an SMS or a call to confirm your order.
-            </p>
+              <div className="flex justify-between items-center pt-4">
+                <span className="text-sm font-black text-gray-900 uppercase italic">Grand Total</span>
+                <span className="text-2xl font-black text-gray-900 italic tracking-tighter">
+                  Rs {total.toLocaleString()}
+                </span>
+              </div>
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="flex flex-col gap-3">
-          <Link
-            to="/shop"
-            className="w-full py-4 bg-[#005bd3] hover:bg-[#004bb4] text-white font-bold rounded-xl transition-all text-[14px] shadow-lg shadow-blue-100 uppercase tracking-widest"
-          >
+        {/* Call to Action */}
+        <div className="px-10 pb-12 mt-4">
+          <Link to="/shop" className="block w-full py-4 bg-black text-white text-center rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-gray-800 transition-all active:scale-[0.98]">
             Continue Shopping
           </Link>
-          <p className="text-[12px] text-gray-400">
-            Need help?{" "}
-            <Link to="/contact" className="text-[#005bd3] hover:underline font-semibold">
-              Contact us
-            </Link>
-          </p>
+          <div className="mt-8 text-center">
+             <p className="text-[10px] font-medium text-gray-400">
+               A verification call will be sent to <span className="text-gray-900 font-bold underline decoration-green-400">{customerEmail}</span>
+             </p>
+          </div>
         </div>
-
-        {/* Brand Footer */}
-        <div className="pt-6 border-t border-gray-100">
-          <p className="text-[11px] text-gray-400 uppercase tracking-[3px] font-bold">TEEZY CLUB</p>
-        </div>
-
       </div>
 
-    
+      {/* Simplified CSS */}
+      <style>{`
+        .success-checkmark { width: 80px; height: 80px; margin: 0 auto; }
+        .check-icon { 
+          width: 80px; height: 80px; position: relative; border-radius: 50%; 
+          border: 4px solid #22c55e; box-sizing: content-box; 
+        }
+        .check-icon .icon-line {
+          height: 5px; background-color: #22c55e; display: block;
+          border-radius: 2px; position: absolute; z-index: 10;
+        }
+        .check-icon .icon-line.line-tip {
+          top: 46px; left: 14px; width: 25px; transform: rotate(45deg);
+          animation: icon-line-tip 0.75s;
+        }
+        .check-icon .icon-line.line-long {
+          top: 38px; right: 8px; width: 47px; transform: rotate(-45deg);
+          animation: icon-line-long 0.75s;
+        }
+        .check-icon .icon-circle {
+          top: -4px; left: -4px; width: 80px; height: 80px;
+          border-radius: 50%; border: 4px solid rgba(34, 197, 94, 0.1);
+          position: absolute;
+        }
+        @keyframes icon-line-tip {
+          0% { width: 0; left: 1px; top: 19px; }
+          100% { width: 25px; left: 14px; top: 46px; }
+        }
+        @keyframes icon-line-long {
+          0% { width: 0; right: 46px; top: 54px; }
+          100% { width: 47px; right: 8px; top: 38px; }
+        }
+      `}</style>
     </div>
   );
 }
