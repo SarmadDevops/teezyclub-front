@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Package, Mail, PlusCircle, LogOut, Settings, Menu, X } from "lucide-react";
+import { Package, Mail, PlusCircle, LogOut, Settings, Menu, X, MessageSquare } from "lucide-react";
 
 export default function Sidebar({ activeTab, setActiveTab }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,6 +9,8 @@ export default function Sidebar({ activeTab, setActiveTab }) {
     { id: "inventory", label: "Inventory", icon: Package },
     { id: "orders", label: "Orders", icon: Mail },
     { id: "post", label: "New Release", icon: PlusCircle },
+    
+    { id: "messages", label: "Messages", icon: MessageSquare }, 
   ];
 
   // Common Navigation Content (Desktop aur Mobile dono ke liye)
@@ -34,8 +36,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
       </div>
 
       {/* 2. Navigation Menu */}
-      <nav className="flex-1 px-4 space-y-1">
-
+      <nav className="flex-1 px-4 py-6 space-y-1">
         {menuItems.map((item) => {
           const isActive = activeTab === item.id;
           return (
@@ -54,7 +55,6 @@ export default function Sidebar({ activeTab, setActiveTab }) {
               <item.icon size={16} strokeWidth={isActive ? 2.5 : 1.5} />
               <span className="text-[11px] font-bold uppercase tracking-wider">{item.label}</span>
               
-              {/* Fixed Active Indicator: layoutId hata di taake slide na kare */}
               {isActive && (
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.5 }}
@@ -69,9 +69,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
 
       {/* 3. Bottom Actions */}
       <div className="p-6 space-y-2 border-t border-white/5">
-        <button className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:text-slate-100 transition-all text-[10px] font-bold uppercase tracking-wider rounded-lg hover:bg-white/5">
-          <Settings size={14} /> <span>Settings</span>
-        </button>
+       
         <button className="w-full flex items-center gap-3 px-4 py-2.5 text-rose-500/80 hover:text-rose-400 hover:bg-rose-500/5 rounded-lg transition-all duration-200">
           <LogOut size={14} /> <span className="text-[10px] font-bold uppercase tracking-wider">Logout</span>
         </button>
@@ -85,7 +83,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
 
   return (
     <>
-      {/* --- TABLET & MOBILE TOP BAR (Visible below 1024px) --- */}
+      {/* --- TABLET & MOBILE TOP BAR --- */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[#0F172A] border-b border-white/5 px-5 flex items-center justify-between z-[9999]">
         <div className="flex items-center gap-2">
            <img src="/teezyclublogo.webp" alt="Logo" className="w-6 h-6 invert" />
@@ -99,7 +97,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         </button>
       </div>
 
-      {/* --- DESKTOP SIDEBAR (Visible above 1024px) --- */}
+      {/* --- DESKTOP SIDEBAR --- */}
       <aside className="w-[240px] bg-[#0F172A] hidden lg:flex flex-col sticky top-0 h-screen overflow-hidden border-r border-white/5">
         <NavContent />
       </aside>
@@ -108,7 +106,6 @@ export default function Sidebar({ activeTab, setActiveTab }) {
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-[10000] lg:hidden">
-            {/* Dark Backdrop */}
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -117,7 +114,6 @@ export default function Sidebar({ activeTab, setActiveTab }) {
               className="absolute inset-0 bg-black/80 backdrop-blur-md"
             />
             
-            {/* Sidebar Content */}
             <motion.aside 
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
@@ -136,9 +132,6 @@ export default function Sidebar({ activeTab, setActiveTab }) {
           </div>
         )}
       </AnimatePresence>
-
-      {/* --- PADDING FOR MAIN CONTENT (Visible on Tablet/Mobile) --- */}
-      <div className="h-16 lg:hidden" /> 
     </>
   );
 }

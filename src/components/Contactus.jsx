@@ -1,126 +1,198 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Trophy, Truck, Zap } from 'lucide-react';
+import React, { useState } from "react";
+import { Mail, Phone, MessageCircle } from "lucide-react";
+import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
 
 const ContactUs = () => {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    subject: "Order Status",
+    orderNumber: "",
+    message: "",
+    date: new Date().toISOString().slice(0, 10),
+  });
+
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const validate = () => {
+    let newErrors = {};
+
+    if (!formData.fullName.trim()) newErrors.fullName = "Full Name is required";
+
+    if (!formData.email.trim()) newErrors.email = "Email is required";
+    else if (!/^\S+@\S+\.\S+$/.test(formData.email))
+      newErrors.email = "Invalid email format";
+
+    if (!formData.phone.trim()) newErrors.phone = "Phone number is required";
+    else if (!/^\+?[0-9\s-]{7,15}$/.test(formData.phone))
+      newErrors.phone = "Invalid phone number";
+
+    if (!formData.message.trim()) newErrors.message = "Message cannot be empty";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!validate()) {
+      toast.error("Please fix the form errors");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await axios.post("http://localhost:5000/api/contacts", formData);
+
+      toast.success(res.data.message || "Inquiry sent successfully!");
+
+      setFormData({
+        fullName: "",
+        email: "",
+        phone: "",
+        subject: "Order Status",
+        orderNumber: "",
+        message: "",
+        date: new Date().toISOString().slice(0, 10),
+      });
+      setErrors({});
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Something went wrong!");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50 py-16 px-4">
-      <motion.div 
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* Header Section */}
+    <div className="min-h-screen bg-white py-20 px-4 relative">
+      {/* Toaster */}
+      <Toaster position="top-right" reverseOrder={false} toastOptions={{ duration: 4000 }} />
+
+      <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
-          <span className="text-blue-600 font-medium uppercase tracking-[0.2em] text-xs mb-3 block">
-            Performance Apparel Excellence
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-800 mb-5 tracking-tight">
-            Start Your <span className="font-bold italic text-blue-600">Custom Order</span>
+          <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-6">
+            Get in <span className="italic font-serif">touch.</span>
           </h1>
-          <p className="text-slate-500 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-normal">
-            Discuss your premium tech-fleece, sublimation, or team kit requirements with 
-            Pakistan’s leading tracksuit specialists for bulk manufacturing.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
-          {/* Left Side: Professional Info Cards */}
-          <div className="lg:col-span-4 space-y-4">
-            <ContactInfoCard 
-              icon={<Trophy size={18} className="text-white" />} 
-              title="Bulk & Club Sales" 
-              detail="sales@tracksuitpro.com" 
-              bgColor="bg-slate-700" 
+        <div className="bg-slate-50 rounded-[2rem] p-8 md:p-12 shadow-sm">
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <InputField
+              label="Full Name"
+              name="fullName"
+              value={formData.fullName}
+              onChange={handleChange}
+              error={errors.fullName}
             />
-            <ContactInfoCard 
-              icon={<Truck size={18} className="text-white" />} 
-              title="Global Logistics" 
-              detail="Sialkot Export Zone, PK" 
-              bgColor="bg-blue-500" 
+            <InputField
+              label="Email Address"
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              error={errors.email}
             />
-            <ContactInfoCard 
-              icon={<Phone size={18} className="text-white" />} 
-              title="WhatsApp Hotline" 
-              detail="+92 300 1234567" 
-              bgColor="bg-emerald-500" 
+            <InputField
+              label="Phone Number"
+              type="tel"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              error={errors.phone}
             />
-            
-            {/* Manufacturing Highlights */}
-            <div className="p-7 rounded-2xl bg-white border border-slate-200 shadow-sm relative overflow-hidden">
-               <h4 className="font-semibold text-slate-800 text-lg mb-3">Manufacturing Standards</h4>
-               <ul className="space-y-2 text-sm text-slate-500 font-normal">
-                 <li className="flex items-center gap-2">• Premium Tech-Fleece & Interlock</li>
-                 <li className="flex items-center gap-2">• International Export Grade</li>
-                 <li className="flex items-center gap-2">• Rapid Turnaround Time</li>
-                 <li className="flex items-center gap-2">• Custom OEM/ODM Branding</li>
-               </ul>
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase">Subject</label>
+              <select
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                className="w-full border px-4 py-3 rounded-xl"
+              >
+                <option>Order Status</option>
+                <option>Return & Exchange</option>
+                <option>Product Inquiry</option>
+                <option>Payment Issues</option>
+                <option>General Message</option>
+              </select>
             </div>
-          </div>
+            <InputField
+              label="Order Number (optional)"
+              name="orderNumber"
+              value={formData.orderNumber}
+              onChange={handleChange}
+            />
+            <InputField
+              label="Date"
+              type="date"
+              name="date"
+              value={formData.date}
+              onChange={handleChange}
+            />
 
-          {/* Right Side: Clean Inquiry Form */}
-          <div className="lg:col-span-8">
-            <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100">
-              <form className="grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={(e) => e.preventDefault()}>
-                <div className="space-y-1.5">
-                  <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider ml-1">Company / Brand Name</label>
-                  <input 
-                    type="text" 
-                    placeholder="E.g. Alpha Fitness"
-                    className="w-full bg-slate-50/50 border border-slate-200 px-5 py-3.5 rounded-xl focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all outline-none text-slate-700 font-normal"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider ml-1">Official Email</label>
-                  <input 
-                    type="email" 
-                    placeholder="purchasing@company.com"
-                    className="w-full bg-slate-50/50 border border-slate-200 px-5 py-3.5 rounded-xl focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all outline-none text-slate-700 font-normal"
-                  />
-                </div>
-                
-                <div className="md:col-span-2 space-y-1.5">
-                  <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider ml-1">Order Requirements</label>
-                  <textarea 
-                    rows="5" 
-                    placeholder="Describe fabric specs, estimated quantity, and customization..."
-                    className="w-full bg-slate-50/50 border border-slate-200 px-5 py-3.5 rounded-xl focus:ring-1 focus:ring-blue-500 focus:bg-white transition-all outline-none text-slate-700 font-normal resize-none"
-                  ></textarea>
-                </div>
-                
-                <div className="md:col-span-2 pt-2">
-                  <motion.button 
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.99 }}
-                    className="w-full md:w-max bg-blue-600 text-white px-10 py-4 rounded-xl font-semibold tracking-wide text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-200 transition-all hover:bg-blue-700"
-                  >
-                    Request a Quote <Send size={14} />
-                  </motion.button>
-                </div>
-              </form>
+            <div className="md:col-span-2 space-y-2">
+              <label className="text-xs font-bold uppercase">Your Message</label>
+              <textarea
+                name="message"
+                rows="5"
+                value={formData.message}
+                onChange={handleChange}
+                className="w-full border px-4 py-3 rounded-xl resize-none"
+              />
+              {errors.message && <p className="text-red-500 text-sm">{errors.message}</p>}
             </div>
-          </div>
+
+            <div className="md:col-span-2 pt-4">
+              <button
+                type="submit"
+                disabled={loading}
+                className={`w-full py-4 rounded-xl font-bold uppercase tracking-wide ${
+                  loading ? "bg-gray-400 cursor-not-allowed" : "bg-slate-900 text-white hover:bg-slate-800"
+                }`}
+              >
+                {loading ? "Sending..." : "Send Inquiry"}
+              </button>
+            </div>
+          </form>
         </div>
-      </motion.div>
+
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <ContactLink icon={<Mail size={18} />} title="Email Us" detail="support@brand.com" />
+          <ContactLink icon={<Phone size={18} />} title="Call Us" detail="+92 300 1234567" />
+          <ContactLink icon={<MessageCircle size={18} />} title="WhatsApp" detail="Available 24/7" />
+        </div>
+      </div>
     </div>
   );
 };
 
-const ContactInfoCard = ({ icon, title, detail, bgColor }) => (
-  <motion.div 
-    whileHover={{ x: 5 }}
-    className="flex items-center p-5 bg-white rounded-2xl border border-slate-100 shadow-sm"
-  >
-    <div className={`p-2.5 ${bgColor} rounded-lg mr-4 shadow-sm`}>
-      {icon}
-    </div>
-    <div>
-      <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">{title}</p>
-      <p className="text-slate-700 font-medium text-sm md:text-base">{detail}</p>
-    </div>
-  </motion.div>
+const InputField = ({ label, name, type = "text", value, onChange, error }) => (
+  <div className="space-y-2">
+    <label className="text-xs font-bold uppercase">{label}</label>
+    <input
+      type={type}
+      name={name}
+      value={value}
+      onChange={onChange}
+      className="w-full border px-4 py-3 rounded-xl"
+    />
+    {error && <p className="text-red-500 text-sm">{error}</p>}
+  </div>
+);
+
+const ContactLink = ({ icon, title, detail }) => (
+  <div>
+    <div className="mb-2 flex justify-center">{icon}</div>
+    <h3 className="font-bold">{title}</h3>
+    <p className="text-slate-600">{detail}</p>
+  </div>
 );
 
 export default ContactUs;
