@@ -13,6 +13,7 @@ export default function PostArticleSection({ setProducts }) {
   const [selectedFile, setSelectedFile] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [discount, setDiscount] = useState("");
 const [color, setColor] = useState("");
 
   const handleImageChange = (e) => {
@@ -38,7 +39,7 @@ const [color, setColor] = useState("");
     formData.append("color", color); // send single color
     formData.append("ratingCount", Number(ratingCount));
     formData.append("image", selectedFile);
-
+formData.append("discount", discount);
     try {
       setLoading(true);
 
@@ -58,12 +59,13 @@ const [color, setColor] = useState("");
       setTitle("");
       setPrice("");
       setOldPrice("");
+      setColor("");
       setDetails("");
       setRating("");
       setRatingCount("");
       setSelectedFile(null);
       setSelectedImage(null);
-
+setDiscount("");
       toast.success("Article published & product added 🚀");
     } catch (err) {
       console.error(err);
@@ -122,6 +124,16 @@ const [color, setColor] = useState("");
             <input type="number" value={ratingCount} onChange={e => setRatingCount(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" placeholder="12" />
           </div>
 
+<div className="space-y-2">
+  <label className="text-xs font-bold text-slate-700">Discount (Optional)</label>
+  <input
+    type="text"
+    value={discount}
+    onChange={e => setDiscount(e.target.value)}
+    placeholder="10% off or Sale"
+    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm"
+  />
+</div>
           <div className="space-y-2">
             <label className="text-xs font-bold text-slate-700">Product Description</label>
             <textarea value={details} onChange={e => setDetails(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-4 text-sm h-28 resize-none" placeholder="Describe the fabric, fit, and style..." />

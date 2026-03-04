@@ -6,20 +6,32 @@ export default function Shopcomponent() {
   const [products, setProducts] = useState([]);
   const [maxPrice, setMaxPrice] = useState(6000);
 
-  const fetchProducts = async () => {
-    try {
-      const { data } = await axios.get("http://localhost:5000/api/products");
-      // ✅ Fix image URLs for all products
-      const fixedProducts = data.map(p => ({
-        ...p,
-        image: p.image || p.imageUrl
-      }));
-      setProducts(fixedProducts);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
+  // const fetchProducts = async () => {
+  //   try {
+  //     const { data } = await axios.get("http://localhost:5000/api/products");
+  //     // ✅ Fix image URLs for all products
+  //     const fixedProducts = data.map(p => ({
+  //       ...p,
+  //       image: p.image || p.imageUrl
+  //     }));
+  //     setProducts(fixedProducts);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
+const fetchProducts = async () => {
+  try {
+    const { data } = await axios.get("http://localhost:5000/api/products");
+    const fixedProducts = data.map(p => ({
+      ...p,
+      image: p.image || p.imageUrl,
+      discount: p.discount || null  // 🔥 make sure discount exists
+    }));
+    setProducts(fixedProducts);
+  } catch (error) {
+    console.error(error);
+  }
+};
   useEffect(() => {
     fetchProducts();
     const interval = setInterval(fetchProducts, 5000); // optional polling

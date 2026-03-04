@@ -46,7 +46,7 @@ export default function ProductCard({ product }) {
         </div>
 
         {/* Price Section - Responsive spacing */}
-        <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-1 sm:gap-2">
+        {/* <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-1 sm:gap-2">
           <span className="text-sm sm:text-lg font-bold text-purple-900">
             Rs.{product.price.toLocaleString()}
           </span>
@@ -55,8 +55,22 @@ export default function ProductCard({ product }) {
               Rs.{product.oldPrice.toLocaleString()}
             </span>
           )}
-        </div>
-
+        </div> */}
+<div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-1 sm:gap-2">
+  <span className="text-sm sm:text-lg font-bold text-purple-900">
+    Rs.{product.price.toLocaleString()}
+  </span>
+  {product.oldPrice && (
+    <span className="text-[10px] sm:text-xs text-gray-400 line-through">
+      Rs.{product.oldPrice.toLocaleString()}
+    </span>
+  )}
+  {product.discount && (   // 🔥 show discount only if exists
+    <span className="ml-2 text-xs sm:text-sm text-red-600 font-bold">
+      {product.discount}
+    </span>
+  )}
+</div>
         {/* Action Button - Touch friendly for mobile */}
         <Link to={`/product/${product._id}`} className="mt-auto pt-3">
           <button className="w-full bg-gray-900 text-white py-1.5 sm:py-2 rounded-lg text-[10px] sm:text-sm font-medium hover:bg-purple-800 transition-colors active:scale-95">
