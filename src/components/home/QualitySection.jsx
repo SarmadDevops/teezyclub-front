@@ -17,32 +17,31 @@ export default function QualitySection() {
           </div>
 
           <div className="absolute -bottom-6 -right-2 md:-right-6 bg-black text-white p-5 md:p-8 rounded-2xl md:rounded-3xl max-w-[180px] md:max-w-[240px] shadow-2xl z-20">
-            <MdVerified className="text-blue-400 text-2xl md:text-4xl mb-2 md:mb-4" />
+            <MdVerified className="text-purple-400 text-2xl md:text-4xl mb-2 md:mb-4" />
             <p className="font-bold text-xs md:text-lg leading-tight uppercase italic">"Designed for the Hustle."</p>
-            <div className="w-8 md:w-12 h-1 bg-blue-500 mt-2 md:mt-4"></div>
+            <div className="w-8 md:w-12 h-1 text-purple-700 mt-2 md:mt-4"></div>
           </div>
         </div>
 
         <div className="space-y-6 md:space-y-10">
           <h2 className="text-4xl md:text-6xl font-black text-gray-950 leading-[0.9] uppercase italic tracking-tighter">
             Quality <br /> Without <br /> 
-            <span className="text-blue-600">Compromise</span>
+            <span className="text-purple-700">Compromise</span>
           </h2>
           <p className="text-gray-600 text-base md:text-lg leading-relaxed font-medium">
-            Humare tracksuits performance aur style ka perfect balance hain. Teezy Club ensures you stay at the top of your game.
-          </p>
-          
+  Experience the ultimate blend of performance and style with our tracksuits. Teezy Club keeps you looking sharp and performing your best, every step of the way.
+</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {["Breathable 4-Way Stretch","Anti-Fade Technology","Deep Utility Pockets","Precision Tailored Fit"].map((item,i)=>(
               <div key={i} className="flex items-center gap-3">
-                <div className="min-w-[8px] h-[8px] bg-blue-500 rotate-45"></div>
+                <div className="min-w-[8px] h-[8px] bg-purple-500 rotate-45"></div>
                 <span className="font-black text-[10px] md:text-xs uppercase tracking-widest text-gray-800">{item}</span>
               </div>
             ))}
           </div>
 
           <div className="pt-4">
-            <Link to="/shop" className="inline-block w-full sm:w-auto text-center bg-black text-white px-10 py-4 md:py-5 rounded-full font-black tracking-widest hover:bg-blue-600 transition-all shadow-xl active:scale-95">
+            <Link to="/shop" className="inline-block w-full sm:w-auto text-center bg-black text-white px-10 py-4 md:py-5 rounded-full font-black tracking-widest hover:bg-purple-600 transition-all shadow-xl active:scale-95">
               JOIN THE CLUB
             </Link>
           </div>

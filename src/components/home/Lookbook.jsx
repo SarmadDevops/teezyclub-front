@@ -40,10 +40,9 @@ export default function Lookbook() {
             <span className="text-purple-700 italic">Pure Lifestyle.</span>
           </h2>
 
-          <p className="text-gray-600 text-base md:text-lg">
-            Ye tracksuits sirf gym ke liye nahi — airport, street ya casual
-            hangout, har jagah fit bante hain.
-          </p>
+        <p className="text-gray-600 text-base md:text-lg">
+  Not just for the gym our tracksuits are your go to for airports, city streets, or casual hangouts, blending comfort and style wherever you go.
+</p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
             {["Breathable Fabric","Flexible Stretch","No Color Fade","Deep Utility Pockets"].map((item, i) => (

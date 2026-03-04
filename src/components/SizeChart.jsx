@@ -18,7 +18,7 @@ const SizeChart = () => {
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div className="text-left">
-            <span className="text-blue-600 font-bold uppercase tracking-widest text-xs mb-2 block">Fit Guide</span>
+            <span className="text-purple-600 font-bold uppercase tracking-widest text-xs mb-2 block">Fit Guide</span>
             <h1 className="text-4xl font-bold text-slate-800 tracking-tight">Size <span className="font-bold italic">Guide</span></h1>
             <p className="text-slate-500 mt-2 font-normal">Find the perfect fit for your performance gear.</p>
           </div>
@@ -84,13 +84,7 @@ const SizeChart = () => {
             </ul>
           </div>
 
-          <div className="border border-dashed border-slate-300 rounded-3xl p-8 flex flex-col justify-center text-center">
-             <p className="text-slate-500 italic text-sm mb-4">
-               "Between two sizes? For a tighter fit, go one size down. For a loose, comfortable fit, go one size up."
-             </p>
-             <div className="h-px bg-slate-200 w-16 mx-auto mb-4"></div>
-             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest underline cursor-pointer hover:text-blue-600">Download PDF Size Guide</p>
-          </div>
+         
         </div>
       </div>
     </div>

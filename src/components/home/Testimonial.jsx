@@ -37,7 +37,7 @@ export default function Testimonials() {
         {/* Heading */}
         <div className="text-center mb-12 md:mb-20">
           <h2 className="text-3xl md:text-5xl font-black text-gray-900 tracking-tight">
-            What Our <span className="text-indigo-600">Customers</span> Say
+            What Our <span className="text-purple-600">Customers</span> Say
           </h2>
           <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
             Real reviews from real people who love our drops.
