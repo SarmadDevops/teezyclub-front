@@ -1,6 +1,15 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Package, Mail, PlusCircle, LogOut, Settings, Menu, X, MessageSquare } from "lucide-react";
+import {
+  Package,
+  Mail,
+  PlusCircle,
+  LogOut,
+  Settings,
+  Menu,
+  X,
+  MessageSquare,
+} from "lucide-react";
 
 export default function Sidebar({ activeTab, setActiveTab }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,8 +18,8 @@ export default function Sidebar({ activeTab, setActiveTab }) {
     { id: "inventory", label: "Inventory", icon: Package },
     { id: "orders", label: "Orders", icon: Mail },
     { id: "post", label: "New Release", icon: PlusCircle },
-    
-    { id: "messages", label: "Messages", icon: MessageSquare }, 
+
+    { id: "messages", label: "Messages", icon: MessageSquare },
   ];
 
   // Common Navigation Content (Desktop aur Mobile dono ke liye)
@@ -47,19 +56,21 @@ export default function Sidebar({ activeTab, setActiveTab }) {
                 setIsOpen(false);
               }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all relative group ${
-                isActive 
-                  ? "bg-indigo-600 text-white shadow-lg shadow-indigo-900/40" 
+                isActive
+                  ? "bg-indigo-600 text-white shadow-lg shadow-indigo-900/40"
                   : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
               }`}
             >
               <item.icon size={16} strokeWidth={isActive ? 2.5 : 1.5} />
-              <span className="text-[11px] font-bold uppercase tracking-wider">{item.label}</span>
-              
+              <span className="text-[11px] font-bold uppercase tracking-wider">
+                {item.label}
+              </span>
+
               {isActive && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="absolute left-0 w-1.5 h-5 bg-white rounded-r-full" 
+                  className="absolute left-0 w-1.5 h-5 bg-white rounded-r-full"
                 />
               )}
             </button>
@@ -69,11 +80,13 @@ export default function Sidebar({ activeTab, setActiveTab }) {
 
       {/* 3. Bottom Actions */}
       <div className="p-6 space-y-2 border-t border-white/5">
-       
         <button className="w-full flex items-center gap-3 px-4 py-2.5 text-rose-500/80 hover:text-rose-400 hover:bg-rose-500/5 rounded-lg transition-all duration-200">
-          <LogOut size={14} /> <span className="text-[10px] font-bold uppercase tracking-wider">Logout</span>
+          <LogOut size={14} />{" "}
+          <span className="text-[10px] font-bold uppercase tracking-wider">
+            Logout
+          </span>
         </button>
-        
+
         <p className="text-[7px] text-slate-600 mt-4 uppercase font-bold text-center tracking-[0.2em]">
           v2.0.1 © 2026 TEEZY
         </p>
@@ -86,10 +99,16 @@ export default function Sidebar({ activeTab, setActiveTab }) {
       {/* --- TABLET & MOBILE TOP BAR --- */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[#0F172A] border-b border-white/5 px-5 flex items-center justify-between z-[9999]">
         <div className="flex items-center gap-2">
-           <img src="/teezyclublogo.webp" alt="Logo" className="w-6 h-6 invert" />
-           <span className="text-white text-[10px] font-black tracking-widest uppercase italic">Teezy Club</span>
+          <img
+            src="/teezyclublogo.webp"
+            alt="Logo"
+            className="w-6 h-6 invert"
+          />
+          <span className="text-white text-[10px] font-black tracking-widest uppercase italic">
+            Teezy Club
+          </span>
         </div>
-        <button 
+        <button
           onClick={() => setIsOpen(true)}
           className="p-2 text-white bg-indigo-600 rounded-lg shadow-lg active:scale-90 transition-all"
         >
@@ -98,7 +117,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
       </div>
 
       {/* --- DESKTOP SIDEBAR --- */}
-      <aside className="w-[240px] bg-[#0F172A] hidden lg:flex flex-col sticky top-0 h-screen overflow-hidden border-r border-white/5">
+      <aside className="w-[220px] xl:w-[250px] 2xl:w-[260px] bg-[#0F172A] hidden lg:flex flex-col sticky top-0 h-screen overflow-hidden border-r border-white/5 shadow-xl">
         <NavContent />
       </aside>
 
@@ -106,22 +125,22 @@ export default function Sidebar({ activeTab, setActiveTab }) {
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-[10000] lg:hidden">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
               className="absolute inset-0 bg-black/80 backdrop-blur-md"
             />
-            
-            <motion.aside 
+
+            <motion.aside
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", bounce: 0, duration: 0.4 }}
               className="absolute top-0 left-0 w-[280px] h-full bg-[#0F172A] flex flex-col shadow-2xl"
             >
-              <button 
+              <button
                 onClick={() => setIsOpen(false)}
                 className="absolute top-5 right-5 p-2 text-slate-400 hover:text-white bg-white/5 rounded-full transition-colors"
               >
