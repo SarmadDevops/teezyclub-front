@@ -6,6 +6,7 @@ import InventorySection from "../components/dashboard/InventorySection";
 import OrdersSection from "../components/dashboard/OrdersSection";
 import PostArticleSection from "../components/dashboard/PostArticleSection";
 import ContactUs from "../components/dashboard/ContactUs";
+import DiscountOffers from "../components/dashboard/DiscountOffers";
 
 export default function Dashboard() {
   // ✅ Get last active tab from localStorage or default to 'inventory'
@@ -20,6 +21,7 @@ export default function Dashboard() {
     orders: "Orders",
     post: "New Release",
     messages: "Customer Messages",
+    newsletter: "Customer Newsletter",
   };
 
   // ✅ Save activeTab to localStorage whenever it changes
@@ -94,6 +96,7 @@ export default function Dashboard() {
                   <PostArticleSection setProducts={setProducts} />
                 )}
                 {activeTab === "messages" && <ContactUs />}
+                 {activeTab === "newsletter" && <DiscountOffers/>}
               </div>
             </motion.div>
           </AnimatePresence>

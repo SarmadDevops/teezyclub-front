@@ -9,6 +9,7 @@ import {
   Menu,
   X,
   MessageSquare,
+  Send,
 } from "lucide-react";
 
 export default function Sidebar({ activeTab, setActiveTab }) {
@@ -20,7 +21,9 @@ export default function Sidebar({ activeTab, setActiveTab }) {
     { id: "post", label: "New Release", icon: PlusCircle },
 
     { id: "messages", label: "Messages", icon: MessageSquare },
+    { id: "newsletter", label: "NewsLetter", icon: Send },
   ];
+
 
   // Common Navigation Content (Desktop aur Mobile dono ke liye)
   const NavContent = () => (

@@ -16,7 +16,9 @@ import PrivateRoute from "./components/PrivateRoute";
 import Detailinfo from "./pages/Detailinfo";
 import Order from "./pages/Order";
 import AdminDashboard from "./pages/AdminDashboard";
+import ShippingReturns from "./pages/Shipping";
 
+import Privacy from "./pages/Privacy";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -55,6 +57,8 @@ function App() {
             <Route path="/size-guide" element={<SizeGuide />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+             <Route path="/shipping-return" element={<ShippingReturns/>} />
+               <Route path="/privacy-policy" element={<Privacy/>} />
           </Route>
 
           {/* Pages without Navbar */}
