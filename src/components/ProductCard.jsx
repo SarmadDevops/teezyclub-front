@@ -10,7 +10,7 @@ export default function ProductCard({ product }) {
       {/* Image Section - Aspect ratio responsive rakha hai */}
       <div className="relative aspect-square bg-gray-50 flex items-center justify-center p-2 sm:p-4 overflow-hidden">
         <img
-          src={imageSrc.startsWith("http") ? imageSrc : `http://localhost:5000${imageSrc}`}
+          src={imageSrc.startsWith("http") ? imageSrc : `https://teezy-club-backend.vercel.app/${imageSrc}`}
           alt={product.name || product.title}
           className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
         />

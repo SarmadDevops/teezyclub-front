@@ -61,7 +61,7 @@ const handleCompleteOrder = async (e) => {
   };
 
   try {
-    const { data } = await axios.post("http://localhost:5000/api/orders", orderPayload);
+    const { data } = await axios.post("https://teezy-club-backend.vercel.app/api/orders", orderPayload);
 
     // ✅ Clear cart & backup after successful order
     clearCartBackup();
@@ -81,7 +81,7 @@ const handleCompleteOrder = async (e) => {
       },
     });
   } catch (err) {
-    setError("Order place karne mein masla hua. Dobara try karein.");
+    setError("Error Occur while placing order.");
     setIsProcessing(false);
   }
 };

@@ -28,7 +28,7 @@ export default function ReviewModal({ isOpen, onClose, product }) {
     const fetchReviews = async () => {
       try {
         const { data } = await axios.get(
-          `http://localhost:5000/api/reviews/${product._id}`
+          `https://teezy-club-backend.vercel.app/api/reviews/${product._id}`
         );
         setReviews(data);
       } catch (err) {
@@ -86,7 +86,7 @@ export default function ReviewModal({ isOpen, onClose, product }) {
   if (!trimmedFirst || !trimmedLast || !trimmedEmail) return alert("Please fill all your personal info!");
 
   try {
-    const { data } = await axios.post("http://localhost:5000/api/reviews", {
+    const { data } = await axios.post("https://teezy-club-backend.vercel.app/api/reviews", {
       productId: product._id,
       name: `${trimmedFirst} ${trimmedLast}`,
       email: trimmedEmail,
@@ -115,7 +115,7 @@ export default function ReviewModal({ isOpen, onClose, product }) {
 };
   if (!isOpen || !product) return null;
 
-  const productImage = product.image?.startsWith("http") ? product.image : `http://localhost:5000${product.image}`;
+  const productImage = product.image?.startsWith("http") ? product.image : `https://teezy-club-backend.vercel.app/${product.image}`;
 
   return (
     <div className="fixed inset-0 z-[999] flex items-center justify-center bg-gray-950/60 backdrop-blur-sm p-3 transition-all">

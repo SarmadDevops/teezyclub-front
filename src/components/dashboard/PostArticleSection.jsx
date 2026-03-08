@@ -43,7 +43,7 @@ formData.append("discount", discount);
     try {
       setLoading(true);
 
-      const res = await axios.post("http://localhost:5000/api/articles", formData);
+      const res = await axios.post("https://teezy-club-backend.vercel.app/api/articles", formData);
 
       // ✅ Add new product to parent state immediately
       const product = res.data.product;

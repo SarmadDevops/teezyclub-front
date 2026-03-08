@@ -23,7 +23,7 @@ export default function OrdersSection() {
 
   const fetchOrders = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/orders");
+      const res = await axios.get("https://teezy-club-backend.vercel.app/api/orders");
       setOrders(res.data || []);
     } catch (error) {
       console.error("Failed to fetch orders:", error);
@@ -52,7 +52,7 @@ export default function OrdersSection() {
     const toastId = toast.loading("Sending your reply...");
 
     try {
-      await axios.post("http://localhost:5000/api/orders/reply", {
+      await axios.post("https://teezy-club-backend.vercel.app/api/orders/reply", {
         orderId: activeOrder._id,
         message: replyMessage.trim(),
       });

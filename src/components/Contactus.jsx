@@ -50,7 +50,7 @@ const ContactUs = () => {
 
     try {
       setLoading(true);
-      const res = await axios.post("http://localhost:5000/api/contacts", formData);
+      const res = await axios.post("https://teezy-club-backend.vercel.app/api/contacts", formData);
 
       toast.success(res.data.message || "Inquiry sent successfully!");
 

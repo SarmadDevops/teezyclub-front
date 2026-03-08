@@ -29,7 +29,7 @@ const ContactUs = () => {
   const fetchContacts = async () => {
     try {
       setLoading(true);
-      const res = await axios.get("http://localhost:5000/api/contacts");
+      const res = await axios.get("https://teezy-club-backend.vercel.app/api/contacts");
       setMessages(res.data.data || res.data);
     } catch (error) {
       console.error(error);
@@ -44,7 +44,7 @@ const ContactUs = () => {
       return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/contacts/${id}`);
+      await axios.delete(`https://teezy-club-backend.vercel.app/api/contacts/${id}`);
       setMessages((prev) => prev.filter((msg) => msg._id !== id));
       toast.success("Message deleted 🗑️");
     } catch (error) {
@@ -61,7 +61,7 @@ const ContactUs = () => {
 
     try {
       await axios.post(
-        `http://localhost:5000/api/contacts/${id}/reply`,
+        `https://teezy-club-backend.vercel.app/api/contacts/${id}/reply`,
         { replyMessage: replyText }
       );
 

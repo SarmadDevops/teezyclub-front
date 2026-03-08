@@ -15,7 +15,7 @@ export default function Auth() {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
- const API_URL = "http://localhost:5000/api/auth";
+ const API_URL = "https://teezy-club-backend.vercel.app/api/auth";
 
   const handleSignup = async (e) => {
     e.preventDefault();

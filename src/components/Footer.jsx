@@ -22,7 +22,7 @@ export default function Footer() {
       setLoading(true);
 
       const res = await axios.post(
-        "http://localhost:5000/api/newsletter/subscribe",
+        "https://teezy-club-backend.vercel.app/api/newsletter/subscribe",
         { email }
       );
 

@@ -21,7 +21,7 @@ export default function Shopcomponent() {
   // };
 const fetchProducts = async () => {
   try {
-    const { data } = await axios.get("http://localhost:5000/api/products");
+    const { data } = await axios.get("https://teezy-club-backend.vercel.app/api/products");
     const fixedProducts = data.map(p => ({
       ...p,
       image: p.image || p.imageUrl,
