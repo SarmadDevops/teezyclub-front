@@ -5,30 +5,33 @@ import {
   Mail,
   PlusCircle,
   LogOut,
-  Settings,
   Menu,
   X,
   MessageSquare,
   Send,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function Sidebar({ activeTab, setActiveTab }) {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   const menuItems = [
     { id: "inventory", label: "Inventory", icon: Package },
     { id: "orders", label: "Orders", icon: Mail },
     { id: "post", label: "New Release", icon: PlusCircle },
-
     { id: "messages", label: "Messages", icon: MessageSquare },
     { id: "newsletter", label: "NewsLetter", icon: Send },
   ];
 
+  const handleLogout = () => {
+    localStorage.removeItem("token"); // agar token save hai
+    navigate("/"); // home page redirect
+  };
 
-  // Common Navigation Content (Desktop aur Mobile dono ke liye)
   const NavContent = () => (
     <>
-      {/* 1. Brand Section */}
+      {/* Brand */}
       <div className="p-6 pb-8 border-b border-white/5">
         <div className="flex flex-col items-center">
           <div className="w-14 h-14 mb-4 rounded-xl overflow-hidden bg-gradient-to-br from-indigo-500/20 to-purple-500/10 p-1">
@@ -47,7 +50,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         </div>
       </div>
 
-      {/* 2. Navigation Menu */}
+      {/* Menu */}
       <nav className="flex-1 px-4 py-6 space-y-1">
         {menuItems.map((item) => {
           const isActive = activeTab === item.id;
@@ -81,10 +84,13 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         })}
       </nav>
 
-      {/* 3. Bottom Actions */}
+      {/* Bottom */}
       <div className="p-6 space-y-2 border-t border-white/5">
-        <button className="w-full flex items-center gap-3 px-4 py-2.5 text-rose-500/80 hover:text-rose-400 hover:bg-rose-500/5 rounded-lg transition-all duration-200">
-          <LogOut size={14} />{" "}
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center gap-3 px-4 py-2.5 text-rose-500/80 hover:text-rose-400 hover:bg-rose-500/5 rounded-lg transition-all duration-200"
+        >
+          <LogOut size={14} />
           <span className="text-[10px] font-bold uppercase tracking-wider">
             Logout
           </span>
@@ -99,7 +105,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
 
   return (
     <>
-      {/* --- TABLET & MOBILE TOP BAR --- */}
+      {/* Mobile Top Bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[#0F172A] border-b border-white/5 px-5 flex items-center justify-between z-[9999]">
         <div className="flex items-center gap-2">
           <img
@@ -111,6 +117,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
             Teezy Club
           </span>
         </div>
+
         <button
           onClick={() => setIsOpen(true)}
           className="p-2 text-white bg-indigo-600 rounded-lg shadow-lg active:scale-90 transition-all"
@@ -119,12 +126,12 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         </button>
       </div>
 
-      {/* --- DESKTOP SIDEBAR --- */}
+      {/* Desktop Sidebar */}
       <aside className="w-[220px] xl:w-[250px] 2xl:w-[260px] bg-[#0F172A] hidden lg:flex flex-col sticky top-0 h-screen overflow-hidden border-r border-white/5 shadow-xl">
         <NavContent />
       </aside>
 
-      {/* --- MOBILE/TABLET DRAWER --- */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-[10000] lg:hidden">
@@ -149,6 +156,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
               >
                 <X size={20} />
               </button>
+
               <NavContent />
             </motion.aside>
           </div>
